@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>AgriLink Plus - Complete Agricultural Ecosystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --accent-green: #10b981;
+            --accent-green-dark: #059669;
+            --accent-blue: #3b82f6;
+            --accent-orange: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Auth Styles */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-box {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 32px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-select {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .role-option {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+        }
+
+        .role-option.selected {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav-tab.active {
+            background: #10b981;
+            color: white;
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-secondary);
+            padding: 6px 12px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            border: 2px solid #10b981;
+            color: #10b981;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .job-item, .market-item, .training-item, .loan-item, .opportunity-item {
+            background: var(--bg-secondary);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .job-item:hover, .market-item:hover {
+            transform: translateX(4px);
+            border-color: #10b981;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            display: inline-block;
+        }
+
+        .price-up {
+            color: #10b981;
+        }
+
+        .price-down {
+            color: #ef4444;
+        }
+
+        .rating-stars {
+            color: #fbbf24;
+            font-size: 12px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border-left: 4px solid #10b981;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            box-shadow: var(--shadow-xl);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .stat-value {
+                font-size: 22px;
+            }
+            
+            .content-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Container -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-box">
+            <h2 style="color: #10b981; margin-bottom: 8px;">🌾 AgriLink Plus</h2>
+            <p style="margin-bottom: 25px; color: var(--text-secondary);">Complete Agricultural Ecosystem</p>
+            
+            <div class="role-select">
+                <div class="role-option" onclick="selectRole('manager')">
+                    <i class="fas fa-tractor" style="font-size: 20px; margin-bottom: 6px; display: block;"></i>
+                    <div>Farm Manager</div>
+                </div>
+                <div class="role-option" onclick="selectRole('worker')">
+                    <i class="fas fa-leaf" style="font-size: 20px; margin-bottom: 6px; display: block;"></i>
+                    <div>Farmer/Worker</div>
+                </div>
+            </div>
+
+            <form id="authForm">
+                <div class="input-group"><input type="text" id="username" placeholder="Username" required></div>
+                <div class="input-group"><input type="password" id="password" placeholder="Password" required></div>
+                <div class="input-group" id="farmField" style="display: none;"><input type="text" id="farmName" placeholder="Farm Name"></div>
+                <div class="input-group" id="skillsField" style="display: none;"><input type="text" id="skills" placeholder="Skills (e.g., Harvesting, Planting)"></div>
+                <button type="submit" class="auth-btn">Get Started</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; font-size: 13px;">Demo accounts: manager/manager123 or farmer/farmer123</p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo"><h1><i class="fas fa-leaf"></i> AgriLink Plus</h1></div>
+                <div class="nav-tabs">
+                    <div class="nav-tab active" onclick="switchSection('jobs')">📋 Jobs</div>
+                    <div class="nav-tab" onclick="switchSection('market')">📈 Market</div>
+                    <div class="nav-tab" onclick="switchSection('training')">🎓 Training</div>
+                    <div class="nav-tab" onclick="switchSection('finance')">💰 Finance</div>
+                    <div class="nav-tab" onclick="switchSection('analytics')">📊 Analytics</div>
+                </div>
+                <div class="user-controls">
+                    <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+                    <div class="user-badge">
+                        <div class="user-avatar" id="avatarInitials">JD</div>
+                        <span id="userName">User</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <!-- Jobs Section -->
+            <div id="jobsSection" class="content-grid">
+                <div class="content-card">
+                    <div class="card-header">📢 Post New Job Opportunity</div>
+                    <form id="postJobForm">
+                        <div class="form-group"><label>Crop Type</label><input type="text" id="cropType" placeholder="e.g., Maize, Tomatoes" required></div>
+                        <div class="form-group"><label>Task Type</label><select id="taskType"><option>Harvesting</option><option>Planting</option><option>Irrigation</option><option>Pruning</option></select></div>
+                        <div class="form-group"><label>Location</label><input type="text" id="jobLocation" placeholder="Farm location" required></div>
+                        <div class="form-group"><label>Daily Wage (₹)</label><input type="number" id="wage" placeholder="Base wage" required></div>
+                        <div class="form-group"><label>Workers Needed</label><input type="number" id="workersNeeded" placeholder="Number of workers" required></div>
+                        <div class="form-group"><label>Start Date</label><input type="date" id="startDate" required></div>
+                        <button type="submit" class="btn-primary">Post Job</button>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">🔍 Available Jobs Near You</div>
+                    <div id="jobsList"></div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">📝 My Applications</div>
+                    <div id="applicationsList"></div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">📊 My Posted Jobs</div>
+                    <div id="managerJobsList"></div>
+                </div>
+            </div>
+
+            <!-- Market Section -->
+            <div id="marketSection" class="content-grid" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header">📈 Live Market Prices</div>
+                    <div id="marketPrices"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">📊 Price Trends</div>
+                    <canvas id="priceChart" style="max-height: 250px;"></canvas>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">🏪 Local Buyers Directory</div>
+                    <div id="buyersList"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">📦 Sell Your Produce</div>
+                    <form id="sellForm">
+                        <div class="form-group"><label>Crop</label><input type="text" id="sellCrop" placeholder="e.g., Tomatoes" required></div>
+                        <div class="form-group"><label>Quantity (kg)</label><input type="number" id="quantity" required></div>
+                        <div class="form-group"><label>Expected Price (k/kg)</label><input type="number" id="expectedPrice" required></div>
+                        <button type="submit" class="btn-primary">List for Sale</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Training Section -->
+            <div id="trainingSection" class="content-grid" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header">🎓 Free Courses</div>
+                    <div id="coursesList"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">📹 Video Tutorials</div>
+                    <div id="videosList"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">📜 Certifications</div>
+                    <div id="certificationsList"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">🌱 Daily Farming Tips</div>
+                    <div id="tipsList"></div>
+                </div>
+            </div>
+
+            <!-- Finance Section -->
+            <div id="financeSection" class="content-grid" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header">💰 Loan Programs</div>
+                    <div id="loansList"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">💳 Apply for Loan</div>
+                    <form id="loanForm">
+                        <div class="form-group"><label>Loan Amount (₹)</label><input type="number" id="loanAmount" placeholder="Amount needed" required></div>
+                        <div class="form-group"><label>Purpose</label><select id="loanPurpose"><option>Buy Seeds/Fertilizer</option><option>Buy Equipment</option><option>Farm Expansion</option><option>Irrigation System</option></select></div>
+                        <div class="form-group"><label>Repayment Period (months)</label><input type="number" id="repaymentPeriod" placeholder="6-36 months" required></div>
+                        <button type="submit" class="btn-primary">Apply for Loan</button>
+                    </form>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">🏦 Savings & Insurance</div>
+                    <div id="savingsInfo"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">📈 Financial Tips</div>
+                    <div id="financialTips"></div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analyticsSection" class="content-grid" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header">📊 Productivity Metrics</div>
+                    <canvas id="productivityChart" style="max-height: 250px;"></canvas>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">💰 Earnings Overview</div>
+                    <canvas id="earningsChart" style="max-height: 250px;"></canvas>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">🎯 AI Recommendations</div>
+                    <div id="recommendations"></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">🌍 Impact Dashboard</div>
+                    <div id="impactStats"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Models
+        let users = [];
+        let jobs = [];
+        let applications = [];
+        let currentUser = null;
+        let selectedRole = null;
+        let priceChart = null;
+        let productivityChart = null;
+        let earningsChart = null;
+
+        // Sample Data
+        const marketData = {
+            maize: { price: 55, trend: 'up', change: 8, demand: 'High' },
+            tomatoes: { price: 70, trend: 'up', change: 12, demand: 'Very High' },
+            potatoes: { price: 40, trend: 'down', change: -5, demand: 'Medium' },
+            beans: { price: 95, trend: 'up', change: 15, demand: 'High' },
+            onions: { price: 45, trend: 'stable', change: 0, demand: 'Medium' }
+        };
+
+        const courses = [
+            { title: "Modern Organic Farming", duration: "3 hours", level: "Beginner", students: 1240 },
+            { title: "Pest Management & Control", duration: "2 hours", level: "Intermediate", students: 890 },
+            { title: "Drip Irrigation Systems", duration: "4 hours", level: "Advanced", students: 567 },
+            { title: "Post-Harvest Management", duration: "2.5 hours", level: "Beginner", students: 2100 }
+        ];
+
+        const loans = [
+            { name: "Smallholder Farmer Loan", interest: "7%", amount: "₹10,000 - ₹50,000", requirements: "6 months farming history" },
+            { name: "Equipment Purchase Loan", interest: "9%", amount: "₹50,000 - ₹2,00,000", requirements: "Farm registration" },
+            { name: "Emergency Crop Loan", interest: "5%", amount: "₹5,000 - ₹25,000", requirements: "Immediate approval" }
+        ];
+
+        const buyers = [
+            { name: "FreshHarvest Ltd", location: "Lusaka", buying: "Maize, Beans", price: "Premium" },
+            { name: "Green Markets Co", location: "Mpika", buying: "Tomatoes, Onions", price: "Competitive" },
+            { name: "AgriExport Corp", location: "Ndola", buying: "All crops", price: "Export rates" }
+        ];
+
+        // Initialize
+        function init() {
+            loadData();
+            setupEventListeners();
+            loadTheme();
+        }
+
+        function loadData() {
+            const storedUsers = localStorage.getItem('agrilinkplus_users');
+            if (storedUsers) {
+                users = JSON.parse(storedUsers);
+            } else {
+                users = [
+                    { id: '1', username: 'manager', password: 'manager123', name: 'John Farm', role: 'manager', farm: 'Green Valley Farms', rating: 4.8 },
+                    { id: '2', username: 'farmer', password: 'farmer123', name: 'Mary Worker', role: 'worker', skills: 'Harvesting, Planting', rating: 4.5, jobsCompleted: 12 }
+                ];
+                localStorage.setItem('agrilinkplus_users', JSON.stringify(users));
+            }
+
+            const storedJobs = localStorage.getItem('agrilinkplus_jobs');
+            jobs = storedJobs ? JSON.parse(storedJobs) : [];
+            
+            const storedApps = localStorage.getItem('agrilinkplus_apps');
+            applications = storedApps ? JSON.parse(storedApps) : [];
+        }
+
+        function saveData() {
+            localStorage.setItem('agrilinkplus_users', JSON.stringify(users));
+            localStorage.setItem('agrilinkplus_jobs', JSON.stringify(jobs));
+            localStorage.setItem('agrilinkplus_apps', JSON.stringify(applications));
+        }
+
+        function selectRole(role) {
+            selectedRole = role;
+            document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('selected'));
+            event.target.closest('.role-option').classList.add('selected');
+            document.getElementById('farmField').style.display = role === 'manager' ? 'block' : 'none';
+            document.getElementById('skillsField').style.display = role === 'worker' ? 'block' : 'none';
+        }
+
+        // Auth Handler
+        document.getElementById('authForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            let user = users.find(u => u.username === username && u.password === password);
+            
+            if (!user && selectedRole) {
+                // Create new user
+                user = {
+                    id: Date.now().toString(),
+                    username: username,
+                    password: password,
+                    name: username,
+                    role: selectedRole,
+                    createdAt: new Date().toISOString()
+                };
+                
+                if (selectedRole === 'manager') {
+                    user.farm = document.getElementById('farmName').value || `${username}'s Farm`;
+                } else {
+                    user.skills = document.getElementById('skills').value || 'General Farming';
+                    user.rating = 3.5;
+                    user.jobsCompleted = 0;
+                }
+                
+                users.push(user);
+                saveData();
+                showNotification('Account created successfully!', 'success');
+            } else if (!user) {
+                showNotification('Invalid credentials or please select a role to sign up', 'error');
+                return;
+            } else {
+                showNotification(`Welcome back, ${user.name}!`, 'success');
+            }
+            
+            currentUser = user;
+            showDashboard();
+        });
+
+        function showDashboard() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            document.getElementById('avatarInitials').innerHTML = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('userName').innerHTML = currentUser.name;
+            
+            updateStats();
+            loadJobs();
+            loadMarketPrices();
+            loadCourses();
+            loadLoans();
+            loadBuyers();
+            loadRecommendations();
+            initCharts();
+        }
+
+        function updateStats() {
+            const myJobs = jobs.filter(j => j.managerId === currentUser.id);
+            const myApps = applications.filter(a => a.workerId === currentUser.id);
+            const completedJobs = applications.filter(a => a.status === 'completed' && (a.workerId === currentUser.id || myJobs.some(j => j.id === a.jobId)));
+            
+            let statsHtml = '';
+            
+            if (currentUser.role === 'manager') {
+                statsHtml = `
+                    <div class="stat-card" onclick="switchSection('jobs')">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-value">${myJobs.length}</div>
+                        <div class="stat-label">Jobs Posted</div>
+                    </div>
+                    <div class="stat-card" onclick="switchSection('jobs')">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">${applications.filter(a => myJobs.some(j => j.id === a.jobId)).length}</div>
+                        <div class="stat-label">Applicants</div>
+                    </div>
+                    <div class="stat-card" onclick="switchSection('analytics')">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-value">${currentUser.rating || 4.5}</div>
+                        <div class="stat-label">Your Rating</div>
+                    </div>
+                    <div class="stat-card" onclick="switchSection('market')">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value">₹${Math.floor(Math.random() * 50000) + 10000}</div>
+                        <div class="stat-label">Est. Monthly Revenue</div>
+                    </div>
+                `;
+            } else {
+                statsHtml = `
+                    <div class="stat-card" onclick="switchSection('jobs')">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value">${myApps.length}</div>
+                        <div class="stat-label">Applications</div>
+                    </div>
+                    <div class="stat-card" onclick="switchSection('jobs')">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">${currentUser.jobsCompleted || 0}</div>
+                        <div class="stat-label">Jobs Completed</div>
+                    </div>
+                    <div class="stat-card" onclick="switchSection('analytics')">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-value">${currentUser.rating || 3.5}</div>
+                        <div class="stat-label">Your Rating</div>
+                    </div>
+                    <div class="stat-card" onclick="switchSection('finance')">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value">₹${Math.floor(Math.random() * 15000) + 5000}</div>
+                        <div class="stat-label">Total Earnings</div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('statsGrid').innerHTML = statsHtml;
+        }
+
+        function loadJobs() {
+            const jobsList = document.getElementById('jobsList');
+            const openJobs = jobs.filter(j => j.status === 'open');
+            
+            if (openJobs.length === 0) {
+                jobsList.innerHTML = '<div style="text-align:center; padding:20px;">No jobs available. Check back later!</div>';
+            } else {
+                jobsList.innerHTML = openJobs.map(job => `
+                    <div class="job-item">
+                        <strong>🌾 ${job.crop}</strong> - ${job.task}<br>
+                        📍 ${job.location} | 💰 ₹${job.wage}/day | 👥 Need ${job.workers}<br>
+                        📅 Starts: ${new Date(job.startDate).toDateString()}<br>
+                        <button class="btn-secondary" style="margin-top:8px" onclick="applyToJob('${job.id}')">Apply Now</button>
+                    </div>
+                `).join('');
+            }
+            
+            // Manager's jobs
+            const managerJobs = jobs.filter(j => j.managerId === currentUser.id);
+            const managerContainer = document.getElementById('managerJobsList');
+            if (managerContainer) {
+                if (managerJobs.length === 0) {
+                    managerContainer.innerHTML = '<div style="text-align:center; padding:20px;">No jobs posted yet.</div>';
+                } else {
+                    managerContainer.innerHTML = managerJobs.map(job => `
+                        <div class="job-item">
+                            <strong>🌾 ${job.crop}</strong> - ${job.task}<br>
+                            📍 ${job.location} | 💰 ₹${job.wage}/day | 👥 Need ${job.workers}<br>
+                            📅 Starts: ${new Date(job.startDate).toDateString()}<br>
+                            <span class="badge" style="background:#10b98120; color:#10b981;">${job.status}</span>
+                            <button class="btn-secondary" style="margin-top:8px" onclick="deleteJob('${job.id}')">Delete</button>
+                        </div>
+                    `).join('');
+                }
+            }
+            
+            // Applications
+            const myApps = applications.filter(a => a.workerId === currentUser.id);
+            const appsContainer = document.getElementById('applicationsList');
+            if (appsContainer) {
+                if (myApps.length === 0) {
+                    appsContainer.innerHTML = '<div style="text-align:center; padding:20px;">No applications yet.</div>';
+                } else {
+                    appsContainer.innerHTML = myApps.map(app => {
+                        const job = jobs.find(j => j.id === app.jobId);
+                        return `<div class="job-item">
+                            <strong>${job ? job.crop : 'Job'}</strong><br>
+                            Status: <span class="badge">${app.status}</span><br>
+                            Applied: ${new Date(app.appliedAt).toDateString()}
+                        </div>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function loadMarketPrices() {
+            const container = document.getElementById('marketPrices');
+            container.innerHTML = Object.entries(marketData).map(([crop, data]) => `
+                <div class="market-item">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong>🌾 ${crop.toUpperCase()}</strong>
+                        <span class="badge">Demand: ${data.demand}</span>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        💰 ₹${data.price}/kg
+                        <span class="${data.trend === 'up' ? 'price-up' : data.trend === 'down' ? 'price-down' : ''}">
+                            ${data.trend === 'up' ? '📈' : data.trend === 'down' ? '📉' : '➡️'} ${Math.abs(data.change)}%
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadCourses() {
+            const container = document.getElementById('coursesList');
+            container.innerHTML = courses.map(course => `
+                <div class="training-item">
+                    <strong>📚 ${course.title}</strong><br>
+                    ⏱️ ${course.duration} | 🎯 ${course.level} | 👨‍🎓 ${course.students}+ students<br>
+                    <button class="btn-secondary" style="margin-top:8px" onclick="enrollCourse('${course.title}')">Start Learning →</button>
+                </div>
+            `).join('');
+            
+            // Videos
+            document.getElementById('videosList').innerHTML = `
+                <div class="training-item"><i class="fab fa-youtube" style="color:#ff0000"></i> <strong>Modern Farming Techniques</strong><br>45 min tutorial<br><button class="btn-secondary" style="margin-top:8px">Watch Now</button></div>
+                <div class="training-item"><i class="fab fa-youtube" style="color:#ff0000"></i> <strong>Pest Control Guide</strong><br>30 min tutorial<br><button class="btn-secondary" style="margin-top:8px">Watch Now</button></div>
+            `;
+            
+            // Certifications
+            document.getElementById('certificationsList').innerHTML = `
+                <div class="training-item"><strong>🎓 Certified Organic Farmer</strong><br>Government recognized<br><button class="btn-secondary" style="margin-top:8px">Register for Exam</button></div>
+                <div class="training-item"><strong>🎓 Sustainable Agriculture</strong><br>UN certified program<br><button class="btn-secondary" style="margin-top:8px">Enroll Now</button></div>
+            `;
+            
+            // Tips
+            document.getElementById('tipsList').innerHTML = `
+                <div class="training-item">💡 <strong>Tip #1:</strong> Rotate crops to maintain soil health</div>
+                <div class="training-item">💡 <strong>Tip #2:</strong> Water early morning to reduce evaporation</div>
+                <div class="training-item">💡 <strong>Tip #3:</strong> Use organic compost for better yields</div>
+            `;
+        }
+
+        function loadLoans() {
+            const container = document.getElementById('loansList');
+            container.innerHTML = loans.map(loan => `
+                <div class="loan-item">
+                    <strong>💰 ${loan.name}</strong><br>
+                    📉 Interest: ${loan.interest} | 💵 ${loan.amount}<br>
+                    📋 ${loan.requirements}<br>
+                    <button class="btn-secondary" style="margin-top:8px" onclick="applyLoan('${loan.name}')">Apply Now</button>
+                </div>
+            `).join('');
+            
+            document.getElementById('savingsInfo').innerHTML = `
+                <div class="market-item"><strong>🏦 Farm Savings Account</strong><br>Earn 5% interest on savings<br>Minimum deposit: ₹1,000<br><button class="btn-secondary" style="margin-top:8px">Open Account</button></div>
+                <div class="market-item"><strong>🌾 Crop Insurance</strong><br>Protect against crop failure<br>Premium starting at ₹500/year<br><button class="btn-secondary" style="margin-top:8px">Get Quote</button></div>
+            `;
+            
+            document.getElementById('financialTips').innerHTML = `
+                <div class="training-item">💡 Save 10% of each harvest for future investments</div>
+                <div class="training-item">💡 Join a farming cooperative for better prices</div>
+                <div class="training-item">💡 Keep records of all expenses and income</div>
+            `;
+        }
+
+        function loadBuyers() {
+            const container = document.getElementById('buyersList');
+            container.innerHTML = buyers.map(buyer => `
+                <div class="market-item">
+                    <strong>🏪 ${buyer.name}</strong><br>
+                    📍 ${buyer.location} | 🌾 Buying: ${buyer.buying}<br>
+                    💰 Price: ${buyer.price}<br>
+                    <button class="btn-secondary" style="margin-top:8px">Contact Buyer</button>
+                </div>
+            `).join('');
+        }
+
+        function loadRecommendations() {
+            const container = document.getElementById('recommendations');
+            container.innerHTML = `
+                <div class="opportunity-item">
+                    <strong>🎯 Based on your location (${currentUser.location || 'Zambia'})</strong><br>
+                    • 🌽 Plant Maize next season - prices expected to rise 15%<br>
+                    • 💧 Install drip irrigation to increase yield by 40%<br>
+                    • 📚 Complete our organic farming course to access premium markets<br>
+                    • 🤝 Connect with 3 nearby farmers to form a cooperative
+                </div>
+            `;
+            
+            document.getElementById('impactStats').innerHTML = `
+                <div class="opportunity-item">
+                    <strong>🌍 Your Impact So Far</strong><br>
+                    • 👥 Helped create ${jobs.length + applications.length} job opportunities<br>
+                    • 🌱 Supported sustainable farming practices<br>
+                    • 💰 Contributed to local agricultural economy<br>
+                    • 🎯 On track for Bronze Certification
+                </div>
+            `;
+        }
+
+        function initCharts() {
+            const priceCtx = document.getElementById('priceChart')?.getContext('2d');
+            if (priceCtx) {
+                if (priceChart) priceChart.destroy();
+                priceChart = new Chart(priceCtx, {
+                    type: 'line',
+                    data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Maize', data: [42, 45, 48, 52, 55, 58], borderColor: '#10b981', tension: 0.4 }, { label: 'Tomatoes', data: [55, 58, 62, 65, 68, 72], borderColor: '#f59e0b', tension: 0.4 }] },
+                    options: { responsive: true, maintainAspectRatio: true }
+                });
+            }
+            
+            const prodCtx = document.getElementById('productivityChart')?.getContext('2d');
+            if (prodCtx) {
+                if (productivityChart) productivityChart.destroy();
+                productivityChart = new Chart(prodCtx, {
+                    type: 'bar',
+                    data: { labels: ['Season 1', 'Season 2', 'Season 3', 'Season 4'], datasets: [{ label: 'Yield (kg/acre)', data: [1200, 1450, 1680, 1950], backgroundColor: '#10b981' }] },
+                    options: { responsive: true }
+                });
+            }
+            
+            const earnCtx = document.getElementById('earningsChart')?.getContext('2d');
+            if (earnCtx) {
+                if (earningsChart) earningsChart.destroy();
+                earningsChart = new Chart(earnCtx, {
+                    type: 'line',
+                    data: { labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], datasets: [{ label: 'Earnings (₹)', data: [2400, 3100, 2800, 4200], borderColor: '#f59e0b', fill: true }] },
+                    options: { responsive: true }
+                });
+            }
+        }
+
+        // Actions
+        window.applyToJob = function(jobId) {
+            if (applications.find(a => a.jobId === jobId && a.workerId === currentUser.id)) {
+                showNotification('Already applied!', 'error');
+                return;
+            }
+            applications.push({ id: Date.now().toString(), jobId, workerId: currentUser.id, workerName: currentUser.name, status: 'pending', appliedAt: new Date().toISOString() });
+            saveData();
+            showNotification('Application submitted!', 'success');
+            loadJobs();
+            updateStats();
+        };
+        
+        window.deleteJob = function(jobId) {
+            if (confirm('Delete this job?')) {
+                jobs = jobs.filter(j => j.id !== jobId);
+                applications = applications.filter(a => a.jobId !== jobId);
+                saveData();
+                showNotification('Job deleted', 'success');
+                loadJobs();
+                updateStats();
+            }
+        };
+        
+        window.enrollCourse = function(courseName) {
+            showNotification(`Enrolled in ${courseName}! Check your email for details.`, 'success');
+        };
+        
+        window.applyLoan = function(loanName) {
+            showNotification(`Application submitted for ${loanName}. A representative will contact you.`, 'success');
+        };
+        
+        // Form Handlers
+        document.getElementById('postJobForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newJob = {
+                id: Date.now().toString(),
+                crop: document.getElementById('cropType').value,
+                task: document.getElementById('taskType').value,
+                location: document.getElementById('jobLocation').value,
+                wage: parseInt(document.getElementById('wage').value),
+                workers: parseInt(document.getElementById('workersNeeded').value),
+                startDate: document.getElementById('startDate').value,
+                managerId: currentUser.id,
+                managerName: currentUser.name,
+                status: 'open'
+            };
+            jobs.push(newJob);
+            saveData();
+            showNotification('Job posted successfully!', 'success');
+            e.target.reset();
+            loadJobs();
+            updateStats();
+        });
+        
+        document.getElementById('sellForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification(`Your ${document.getElementById('sellCrop').value} has been listed! Buyers will contact you.`, 'success');
+            e.target.reset();
+        });
+        
+        document.getElementById('loanForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification(`Loan application submitted! Reviewing your request.`, 'success');
+            e.target.reset();
+        });
+        
+        // Navigation
+        window.switchSection = function(section) {
+            document.querySelectorAll('.content-grid').forEach(el => el.style.display = 'none');
+            document.getElementById(`${section}Section`).style.display = 'grid';
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+        };
+        
+        window.toggleTheme = function() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        };
+        
+        window.logout = function() {
+            currentUser = null;
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('authForm').reset();
+            showNotification('Logged out successfully', 'success');
+        };
+        
+        function loadTheme() {
+            if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+        }
+        
+        function showNotification(message, type) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.innerHTML = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+        
+        // Make functions global
+        window.selectRole = selectRole;
+        
+        // Start app
+        init();
+    </script>
+</body>
+</html>
